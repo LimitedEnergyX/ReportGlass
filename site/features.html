@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Features — ReportGlass</title>
+  <meta name="description" content="Import a folder, DICOMDIR, or images. Compare the raw scan with a visual aid, measure in millimeters, and export without personal information.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#10161c">
+  <meta name="application-name" content="ReportGlass">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://reportglass.com/features.html">
+  <meta property="og:url" content="https://reportglass.com/features.html">
+  <meta property="og:site_name" content="ReportGlass">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Features — ReportGlass">
+  <meta property="og:description" content="Import a folder, DICOMDIR, or images. Compare the raw scan with a visual aid, measure in millimeters, and export without personal information.">
+  <meta property="og:image" content="https://reportglass.com/assets/og.png">
+  <meta property="og:image:alt" content="ReportGlass, a free MRI and CT viewer. The scan stays on your device.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Features — ReportGlass">
+  <meta name="twitter:description" content="Import a folder, DICOMDIR, or images. Compare the raw scan with a visual aid, measure in millimeters, and export without personal information.">
+  <meta name="twitter:image" content="https://reportglass.com/assets/og.png">
+  <meta name="twitter:image:alt" content="ReportGlass, a free MRI and CT viewer. The scan stays on your device.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/nav.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ReportGlass","applicationCategory":"MedicalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"creativeWorkStatus":"In development","url":"https://reportglass.com/","description":"ReportGlass is a free, open-source (MIT) MRI and CT viewer that runs entirely in the browser. It needs no license fee, no install, no account, and no internet. Pixel data, DICOM tags, and annotations stay on the device unless the user explicitly exports a file. It is a visual aid and structured review tool, not a medical device and not for clinical diagnosis.","featureList":["Side-by-side Raw Original and Visual Aid Enhanced","Auto and manual window and level","Warm Sepia visual-aid color map","Invert, zoom, and pan","Millimeter caliper based on pixel spacing","CT pixel probe showing Hounsfield units","CT Hounsfield presets","Read-only import from a folder, drag-and-drop, DICOMDIR, .dcm files, .zip archives, and PNG, JPG, and WebP images","Exports that strip personal information","Patient identity tags hidden unless turned on, and never saved by default"],"author":{"@type":"Person","name":"Shawn C. Tovey"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">Report<span class="brand-glass">Glass</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/features.html" aria-current="page">Features</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/roadmap.html">Roadmap</a></li>
+          <li><a href="/get-started.html">Get started</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a> <span aria-hidden="true">/</span></li>
+            <li aria-current="page">Features</li>
+          </ol>
+        </nav>
+
+        <p class="kicker">Phase 1 · MRI and CT</p>
+        <h1>What you can do with ReportGlass</h1>
+        <p class="lede">A side-by-side viewer for MRI and CT. It reads files on your device and helps you look. It does not make a diagnosis.</p>
+      </div>
+    </header>
+
+    <section class="section" id="runs">
+      <div class="wrap prose measure">
+        <h2>Where it runs</h2>
+        <p>ReportGlass needs no license fee, no account, and no internet. You can use it without installing anything. You can also install it as a web app (PWA).</p>
+        <ul>
+          <li>A local folder</li>
+          <li>A USB stick</li>
+          <li>A CD copy</li>
+          <li>A local static server</li>
+          <li>An installed web app (PWA)</li>
+        </ul>
+        <p>It is built for low-spec hardware, including a 4 GB laptop or a 3 GB Android tablet.</p>
+      </div>
+    </section>
+
+    <section class="section" id="import">
+      <div class="wrap split">
+        <div class="prose">
+          <h2>Import</h2>
+          <p>Files are read-only. The viewer never writes to the source folder.</p>
+          <ul>
+            <li>A folder, through the File System Access API</li>
+            <li>Drag and drop</li>
+            <li>A DICOMDIR, the index some discs use</li>
+            <li>.dcm files</li>
+            <li>.zip archives</li>
+            <li>PNG, JPG, and WebP images</li>
+          </ul>
+        </div>
+          <figure class="frame">
+            <img src="/assets/screenshots/import-folder.png" width="1200" height="800" alt="Gray placeholder labeled Screenshot coming, for choosing a local folder." loading="lazy" decoding="async">
+            <figcaption>Screenshot coming. This will show a folder being opened. Files stay read-only.</figcaption>
+          </figure>
+
+      </div>
+    </section>
+
+    <section class="section" id="display">
+      <div class="wrap split flip">
+        <div class="prose">
+          <h2>Display</h2>
+          <dl class="spec">
+            <dt>Layout</dt>
+            <dd>Side by side: Raw Original next to Visual Aid Enhanced.</dd>
+            <dt>Window and level</dt>
+            <dd>Automatic or manual.</dd>
+            <dt>Color</dt>
+            <dd>A Warm Sepia visual-aid color map, plus invert.</dd>
+            <dt>Move</dt>
+            <dd>Zoom and pan.</dd>
+          </dl>
+        </div>
+          <figure class="frame">
+            <img src="/assets/screenshots/hero-side-by-side.png" width="1600" height="1000" alt="Gray placeholder labeled Screenshot coming, split into Raw Original and Visual Aid Enhanced." loading="lazy" decoding="async">
+            <figcaption>Screenshot coming. Side-by-side Raw Original and Visual Aid Enhanced.</figcaption>
+          </figure>
+
+      </div>
+    </section>
+
+    <section class="section" id="measure">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Measure</h2>
+          <p>Measurements use information already in the file. On CT, the pixel probe shows Hounsfield units.</p>
+        </div>
+        <div class="grid-2">
+          <article class="glass card">
+            <h3>Millimeter caliper</h3>
+            <p>A caliper based on pixel spacing, so a distance can be read in millimeters.</p>
+          <figure class="frame">
+            <img src="/assets/screenshots/caliper.png" width="1200" height="800" alt="Gray placeholder labeled Screenshot coming, for the millimeter caliper." loading="lazy" decoding="async">
+            <figcaption>Screenshot coming. This will show the millimeter caliper on an anonymized demo study.</figcaption>
+          </figure>
+
+          </article>
+          <article class="glass card">
+            <h3>CT presets and pixel probe</h3>
+            <p>CT Hounsfield presets, and a pixel probe that shows Hounsfield units on CT.</p>
+          <figure class="frame">
+            <img src="/assets/screenshots/ct-presets.png" width="1200" height="800" alt="Gray placeholder labeled Screenshot coming, for CT Hounsfield presets." loading="lazy" decoding="async">
+            <figcaption>Screenshot coming. This will show the CT Hounsfield presets.</figcaption>
+          </figure>
+
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="export">
+      <div class="wrap prose measure">
+        <h2>Identity tags and exports</h2>
+        <ul>
+          <li>Exports strip personal information.</li>
+          <li>Patient identity tags are hidden unless you turn them on.</li>
+          <li>Identity tags are never saved by default.</li>
+        </ul>
+        <p>An export is a file you choose to create. Until then, pixel data, DICOM tags, and annotations stay on your device.</p>
+      </div>
+    </section>
+
+    <section class="section" id="ai">
+      <div class="wrap prose measure">
+        <h2>Annotation from a radiology report</h2>
+        <p>An AI agent can annotate a study from its radiology report by following a published playbook. AI output is never shown as a diagnosis.</p>
+        <p>ReportGlass does not claim to detect findings.</p>
+      </div>
+    </section>
+
+    <section class="section" id="limits">
+      <div class="wrap prose measure">
+        <h2>Out of scope</h2>
+        <ul>
+          <li>Diagnosis</li>
+          <li>AI detection claims</li>
+          <li>PACS write-back, which would send images to a hospital image store</li>
+          <li>DICOM networking</li>
+        </ul>
+        <p>Visual aid and structured review tool. Not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/mark.svg" width="36" height="36" alt="">
+          <span class="brand-name">Report<span class="brand-glass">Glass</span></span>
+        </a>
+        <p class="status-line">Pre-release, in development.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/features.html">Features</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/roadmap.html">Roadmap</a></li>
+          <li><a href="/get-started.html">Get started</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap disclaimer-block">
+      <h2>Disclaimer</h2>
+      <p>Visual aid and structured review tool. Not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician.</p>
+    </div>
+    <div class="wrap footer-meta">
+      <p>© 2026 The ReportGlass contributors. <a href="https://opensource.org/licenses/MIT" rel="noreferrer">MIT License</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

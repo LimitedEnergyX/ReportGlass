@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">ReportGlass mark</title>
+  <rect x="20" y="22" width="32" height="28" rx="6" fill="#f0c48a"/>
+  <rect x="12" y="14" width="32" height="28" rx="6" fill="#182229" stroke="#8ee4d6" stroke-width="2.5"/>
+  <path d="M18 21h14" fill="none" stroke="#eef3f7" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

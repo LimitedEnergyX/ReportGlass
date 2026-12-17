@@ -22,3 +22,7 @@ An offline, browser-based viewer for MRI and CT scans that runs on your own comp
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Website
+
+The marketing site is a static draft in [`site/`](site/README.md). It is not deployed.

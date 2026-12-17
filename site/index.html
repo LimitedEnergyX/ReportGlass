@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReportGlass — MRI and CT viewer in your browser</title>
+  <meta name="description" content="ReportGlass is a free, open-source MRI and CT viewer that runs in your browser. No license fee, no install, no account, and your scans stay on your device.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#10161c">
+  <meta name="application-name" content="ReportGlass">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://reportglass.com/">
+  <meta property="og:url" content="https://reportglass.com/">
+  <meta property="og:site_name" content="ReportGlass">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ReportGlass — MRI and CT viewer in your browser">
+  <meta property="og:description" content="ReportGlass is a free, open-source MRI and CT viewer that runs in your browser. No license fee, no install, no account, and your scans stay on your device.">
+  <meta property="og:image" content="https://reportglass.com/assets/og.png">
+  <meta property="og:image:alt" content="ReportGlass, a free MRI and CT viewer. The scan stays on your device.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ReportGlass — MRI and CT viewer in your browser">
+  <meta name="twitter:description" content="ReportGlass is a free, open-source MRI and CT viewer that runs in your browser. No license fee, no install, no account, and your scans stay on your device.">
+  <meta name="twitter:image" content="https://reportglass.com/assets/og.png">
+  <meta name="twitter:image:alt" content="ReportGlass, a free MRI and CT viewer. The scan stays on your device.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/nav.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ReportGlass","applicationCategory":"MedicalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"creativeWorkStatus":"In development","url":"https://reportglass.com/","description":"ReportGlass is a free, open-source (MIT) MRI and CT viewer that runs entirely in the browser. It needs no license fee, no install, no account, and no internet. Pixel data, DICOM tags, and annotations stay on the device unless the user explicitly exports a file. It is a visual aid and structured review tool, not a medical device and not for clinical diagnosis.","featureList":["Side-by-side Raw Original and Visual Aid Enhanced","Auto and manual window and level","Warm Sepia visual-aid color map","Invert, zoom, and pan","Millimeter caliper based on pixel spacing","CT pixel probe showing Hounsfield units","CT Hounsfield presets","Read-only import from a folder, drag-and-drop, DICOMDIR, .dcm files, .zip archives, and PNG, JPG, and WebP images","Exports that strip personal information","Patient identity tags hidden unless turned on, and never saved by default"],"author":{"@type":"Person","name":"Shawn C. Tovey"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is ReportGlass free?","acceptedAnswer":{"@type":"Answer","text":"Yes. ReportGlass is free and open source under the MIT license. There is no license fee and no account."}},{"@type":"Question","name":"Does it upload my scans?","acceptedAnswer":{"@type":"Answer","text":"No. It runs entirely in the browser. Pixel data, DICOM tags, and annotations stay on your device unless you explicitly export a file. It is designed so data never leaves your device."}},{"@type":"Question","name":"Can it diagnose?","acceptedAnswer":{"@type":"Answer","text":"No. ReportGlass is a visual aid and structured review tool. It is not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician. AI output is never shown as a diagnosis."}},{"@type":"Question","name":"What files does it open?","acceptedAnswer":{"@type":"Answer","text":"It opens a folder through the File System Access API, files you drag and drop, a DICOMDIR, .dcm files, .zip archives, and PNG, JPG, and WebP images. Files are read-only. The viewer never writes to the source folder. Phase 1 covers MRI and CT."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. It needs no internet. You can use it from a local folder, a USB stick, a CD copy, a local static server, or as an installed web app (PWA)."}}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">Report<span class="brand-glass">Glass</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/features.html">Features</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/roadmap.html">Roadmap</a></li>
+          <li><a href="/get-started.html">Get started</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <aside class="disclaimer-banner">
+    <div class="wrap">
+      <p><strong>Disclaimer.</strong> Visual aid and structured review tool. Not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician.</p>
+    </div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Pre-release · In development · MIT license</p>
+          <h1>Open an MRI or CT. Nothing is uploaded.</h1>
+          <p class="lede">ReportGlass is a free, open-source viewer. It runs entirely in your browser, with no license fee, no install, no account, and no internet. Pixel data, DICOM tags, and annotations stay on your device unless you explicitly export a file.</p>
+          <p class="audience">For patients and families reading their own scans, community health workers, clinicians who want a quick offline look, and open-source developers.</p>
+          <div class="actions">
+            <a class="button" href="/get-started.html">Get started</a>
+            <a class="button button-quiet" href="#how">How it works</a>
+          </div>
+        </div>
+        <div class="glass hero-card">
+          <p class="quiet-claim">The scan stays on your device.</p>
+          <ul class="fact-list">
+            <li>No license fee</li>
+            <li>No account</li>
+            <li>No internet</li>
+            <li>Patient data is never uploaded</li>
+          </ul>
+          <p class="fine">An export happens only when you explicitly create a file. That file has personal information removed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="what">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What it is</h2>
+          <p>A visual aid and structured review tool for MRI and CT. Phase 1 is in development.</p>
+        </div>
+        <div class="measure prose">
+          <p>ReportGlass runs entirely in the browser. You can open it from a local folder, a USB stick, a CD copy, a local static server, or as an installed web app (PWA). It is built for low-spec hardware, including a 4 GB laptop or a 3 GB Android tablet.</p>
+          <p>You can use it without installing anything. Installing it as a web app is optional.</p>
+          <p>Out of scope: diagnosis, AI detection claims, PACS write-back, and DICOM networking.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What it is built to do</h2>
+        </div>
+        <div class="benefit-grid">
+          <article class="glass card">
+            <span class="label">On your device</span>
+            <h3>The study is not uploaded</h3>
+            <p>Pixel data, DICOM tags, and annotations stay on your device unless you explicitly export a file. The viewer never writes to the source folder.</p>
+          </article>
+          <article class="glass card">
+            <span class="label">Free</span>
+            <h3>No fee and no account</h3>
+            <p>ReportGlass is free and open source under the MIT license. There is no license fee and no account.</p>
+          </article>
+          <article class="glass card">
+            <span class="label">Hardware</span>
+            <h3>Built for modest machines</h3>
+            <p>It is built for low-spec hardware, including a 4 GB laptop or a 3 GB Android tablet, and it needs no internet.</p>
+          </article>
+          <article class="glass card">
+            <span class="label">View</span>
+            <h3>Raw beside a visual aid</h3>
+            <p>A side-by-side layout puts Raw Original next to Visual Aid Enhanced, with window and level, Warm Sepia, invert, zoom, and pan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="side-by-side">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Raw Original, next to a visual aid</h2>
+          <p>Window and level can be automatic or manual. The Warm Sepia visual-aid color map, invert, zoom, and pan are part of the same view.</p>
+        </div>
+        <figure class="frame">
+          <img src="/assets/screenshots/hero-side-by-side.png" width="1600" height="1000" alt="Gray placeholder labeled Screenshot coming, split into Raw Original and Visual Aid Enhanced.">
+          <figcaption>Screenshot coming. This will show Raw Original beside Visual Aid Enhanced, from an anonymized demo study. Never real patient data.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How it works</h2>
+        </div>
+        <div class="grid-3">
+          <article class="glass card">
+            <span class="step-num">01</span>
+            <h3>Open the files where they are</h3>
+            <p>Choose a folder with the File System Access API, drag and drop, or open a DICOMDIR, .dcm files, a .zip archive, or PNG, JPG, and WebP images. Files are read-only.</p>
+          </article>
+          <article class="glass card">
+            <span class="step-num">02</span>
+            <h3>Look at both views</h3>
+            <p>Compare Raw Original with Visual Aid Enhanced. Use auto or manual window and level, Warm Sepia, invert, zoom, and pan. Patient identity tags stay hidden unless you turn them on.</p>
+          </article>
+          <article class="glass card">
+            <span class="step-num">03</span>
+            <h3>Measure, then export on purpose</h3>
+            <p>A millimeter caliper uses pixel spacing. On CT, a pixel probe shows Hounsfield units, and Hounsfield presets are included. Exports strip personal information.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="wrap">
+        <div class="glass callout">
+          <h2>Designed so data never leaves your device.</h2>
+          <p>ReportGlass does not upload a study. There is no account. Exports strip personal information. Patient identity tags are hidden unless you turn them on, and they are never saved by default.</p>
+          <div class="actions">
+            <a class="button button-quiet" href="/privacy.html">How privacy works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>MRI and CT now. More only when it is real.</h2>
+          <p>Phase 2 is planned. It is not shipped.</p>
+        </div>
+        <div class="grid-2">
+          <article class="glass card">
+            <div class="badge-row"><span class="badge">In development</span></div>
+            <h3>Phase 1</h3>
+            <p>MRI and CT. This is the current scope, and it is still being built. The project is pre-release.</p>
+          </article>
+          <article class="glass card">
+            <div class="badge-row"><span class="badge badge-planned">Planned</span></div>
+            <h3>Phase 2</h3>
+            <p>Planned, not shipped: X-ray, ultrasound (including cine), mammography (including DBT), and digital pathology.</p>
+          </article>
+        </div>
+        <p class="more"><a href="/roadmap.html">See the roadmap</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="questions">
+      <div class="wrap measure">
+        <div class="section-head">
+          <h2>Questions</h2>
+        </div>
+          <div class="qa">
+            <h3>Is ReportGlass free?</h3>
+            <p>Yes. ReportGlass is free and open source under the MIT license. There is no license fee and no account.</p>
+          </div>
+          <div class="qa">
+            <h3>Does it upload my scans?</h3>
+            <p>No. It runs entirely in the browser. Pixel data, DICOM tags, and annotations stay on your device unless you explicitly export a file. It is designed so data never leaves your device.</p>
+          </div>
+          <div class="qa">
+            <h3>Can it diagnose?</h3>
+            <p>No. ReportGlass is a visual aid and structured review tool. It is not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician. AI output is never shown as a diagnosis.</p>
+          </div>
+          <div class="qa">
+            <h3>What files does it open?</h3>
+            <p>It opens a folder through the File System Access API, files you drag and drop, a DICOMDIR, .dcm files, .zip archives, and PNG, JPG, and WebP images. Files are read-only. The viewer never writes to the source folder. Phase 1 covers MRI and CT.</p>
+          </div>
+          <div class="qa">
+            <h3>Does it work offline?</h3>
+            <p>Yes. It needs no internet. You can use it from a local folder, a USB stick, a CD copy, a local static server, or as an installed web app (PWA).</p>
+          </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="wrap">
+        <div class="glass callout">
+          <h2>Nothing to download yet</h2>
+          <p>ReportGlass is pre-release and in development. Download is coming soon. Source code is coming soon on GitHub. This site does not link to a repository.</p>
+          <div class="actions">
+            <a class="button" href="/get-started.html">Get started</a>
+            <a class="button button-quiet" href="/features.html">See the features</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/mark.svg" width="36" height="36" alt="">
+          <span class="brand-name">Report<span class="brand-glass">Glass</span></span>
+        </a>
+        <p class="status-line">Pre-release, in development.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/features.html">Features</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/roadmap.html">Roadmap</a></li>
+          <li><a href="/get-started.html">Get started</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap disclaimer-block">
+      <h2>Disclaimer</h2>
+      <p>Visual aid and structured review tool. Not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician.</p>
+    </div>
+    <div class="wrap footer-meta">
+      <p>© 2026 The ReportGlass contributors. <a href="https://opensource.org/licenses/MIT" rel="noreferrer">MIT License</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

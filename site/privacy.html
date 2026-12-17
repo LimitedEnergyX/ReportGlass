@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — ReportGlass</title>
+  <meta name="description" content="ReportGlass reads scans in your browser. Pixel data, DICOM tags, and annotations stay on your device unless you explicitly export a file.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#10161c">
+  <meta name="application-name" content="ReportGlass">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://reportglass.com/privacy.html">
+  <meta property="og:url" content="https://reportglass.com/privacy.html">
+  <meta property="og:site_name" content="ReportGlass">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy — ReportGlass">
+  <meta property="og:description" content="ReportGlass reads scans in your browser. Pixel data, DICOM tags, and annotations stay on your device unless you explicitly export a file.">
+  <meta property="og:image" content="https://reportglass.com/assets/og.png">
+  <meta property="og:image:alt" content="ReportGlass, a free MRI and CT viewer. The scan stays on your device.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy — ReportGlass">
+  <meta name="twitter:description" content="ReportGlass reads scans in your browser. Pixel data, DICOM tags, and annotations stay on your device unless you explicitly export a file.">
+  <meta name="twitter:image" content="https://reportglass.com/assets/og.png">
+  <meta name="twitter:image:alt" content="ReportGlass, a free MRI and CT viewer. The scan stays on your device.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/nav.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ReportGlass","applicationCategory":"MedicalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"creativeWorkStatus":"In development","url":"https://reportglass.com/","description":"ReportGlass is a free, open-source (MIT) MRI and CT viewer that runs entirely in the browser. It needs no license fee, no install, no account, and no internet. Pixel data, DICOM tags, and annotations stay on the device unless the user explicitly exports a file. It is a visual aid and structured review tool, not a medical device and not for clinical diagnosis.","featureList":["Side-by-side Raw Original and Visual Aid Enhanced","Auto and manual window and level","Warm Sepia visual-aid color map","Invert, zoom, and pan","Millimeter caliper based on pixel spacing","CT pixel probe showing Hounsfield units","CT Hounsfield presets","Read-only import from a folder, drag-and-drop, DICOMDIR, .dcm files, .zip archives, and PNG, JPG, and WebP images","Exports that strip personal information","Patient identity tags hidden unless turned on, and never saved by default"],"author":{"@type":"Person","name":"Shawn C. Tovey"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">Report<span class="brand-glass">Glass</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/features.html">Features</a></li>
+          <li><a href="/privacy.html" aria-current="page">Privacy</a></li>
+          <li><a href="/roadmap.html">Roadmap</a></li>
+          <li><a href="/get-started.html">Get started</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a> <span aria-hidden="true">/</span></li>
+            <li aria-current="page">Privacy</li>
+          </ol>
+        </nav>
+
+        <p class="kicker">No upload</p>
+        <h1>Your scans stay on your device</h1>
+        <p class="lede">ReportGlass is designed so data never leaves your device. Here is what that means, in plain words.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap prose measure">
+        <h2>This page is about the viewer</h2>
+        <p>Opening this website uses the internet. The viewer is separate. Once you have the viewer, it reads scans on your device and does not upload them.</p>
+
+        <h2>Nothing is uploaded</h2>
+        <p>You open a scan in the browser. The pictures and the information inside the file stay on that computer, phone, or tablet. Patient data is never uploaded. There is no account.</p>
+
+        <h2>What stays put</h2>
+        <ul>
+          <li><strong>Pixel data.</strong> The pictures themselves.</li>
+          <li><strong>DICOM tags.</strong> The information stored inside a scan file. A .dcm file is the usual format for an MRI or CT. Those tags can include a name, a date, and other details.</li>
+          <li><strong>Annotations.</strong> Marks or notes added in the viewer.</li>
+        </ul>
+        <p>They stay on your device unless you explicitly export a file.</p>
+
+        <h2>How a folder is opened</h2>
+        <p>On browsers that support it, you choose a folder with the File System Access API. That is a browser feature for reading a folder you pick. You can also drag and drop files, or open a DICOMDIR, .dcm files, a .zip archive, or PNG, JPG, and WebP images.</p>
+        <p>The viewer reads those files. It does not change them. It never writes to the source folder.</p>
+
+        <h2>No internet for the viewer</h2>
+        <p>The viewer needs no internet. It works from a local folder, a USB stick, a CD copy, a local static server, or as an installed web app (PWA).</p>
+
+        <h2>Names stay hidden</h2>
+        <p>Patient identity tags are hidden unless you turn them on. They are never saved by default.</p>
+
+        <h2>If you export</h2>
+        <p>An export is a file you choose to create. Exports strip personal information. Until you do that, the study stays on the device.</p>
+
+        <h2>What the viewer is</h2>
+        <p>Visual aid and structured review tool. Not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician.</p>
+
+        <h2>This website</h2>
+        <p>This marketing site loads no third-party scripts, fonts, or trackers. It does not receive your scans.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/mark.svg" width="36" height="36" alt="">
+          <span class="brand-name">Report<span class="brand-glass">Glass</span></span>
+        </a>
+        <p class="status-line">Pre-release, in development.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/features.html">Features</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/roadmap.html">Roadmap</a></li>
+          <li><a href="/get-started.html">Get started</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap disclaimer-block">
+      <h2>Disclaimer</h2>
+      <p>Visual aid and structured review tool. Not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician.</p>
+    </div>
+    <div class="wrap footer-meta">
+      <p>© 2026 The ReportGlass contributors. <a href="https://opensource.org/licenses/MIT" rel="noreferrer">MIT License</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

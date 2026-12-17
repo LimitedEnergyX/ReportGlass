@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roadmap — ReportGlass</title>
+  <meta name="description" content="Phase 1 is MRI and CT, in development. Phase 2 is planned: X-ray, ultrasound, mammography, and digital pathology.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#10161c">
+  <meta name="application-name" content="ReportGlass">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://reportglass.com/roadmap.html">
+  <meta property="og:url" content="https://reportglass.com/roadmap.html">
+  <meta property="og:site_name" content="ReportGlass">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roadmap — ReportGlass">
+  <meta property="og:description" content="Phase 1 is MRI and CT, in development. Phase 2 is planned: X-ray, ultrasound, mammography, and digital pathology.">
+  <meta property="og:image" content="https://reportglass.com/assets/og.png">
+  <meta property="og:image:alt" content="ReportGlass, a free MRI and CT viewer. The scan stays on your device.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Roadmap — ReportGlass">
+  <meta name="twitter:description" content="Phase 1 is MRI and CT, in development. Phase 2 is planned: X-ray, ultrasound, mammography, and digital pathology.">
+  <meta name="twitter:image" content="https://reportglass.com/assets/og.png">
+  <meta name="twitter:image:alt" content="ReportGlass, a free MRI and CT viewer. The scan stays on your device.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/nav.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ReportGlass","applicationCategory":"MedicalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"creativeWorkStatus":"In development","url":"https://reportglass.com/","description":"ReportGlass is a free, open-source (MIT) MRI and CT viewer that runs entirely in the browser. It needs no license fee, no install, no account, and no internet. Pixel data, DICOM tags, and annotations stay on the device unless the user explicitly exports a file. It is a visual aid and structured review tool, not a medical device and not for clinical diagnosis.","featureList":["Side-by-side Raw Original and Visual Aid Enhanced","Auto and manual window and level","Warm Sepia visual-aid color map","Invert, zoom, and pan","Millimeter caliper based on pixel spacing","CT pixel probe showing Hounsfield units","CT Hounsfield presets","Read-only import from a folder, drag-and-drop, DICOMDIR, .dcm files, .zip archives, and PNG, JPG, and WebP images","Exports that strip personal information","Patient identity tags hidden unless turned on, and never saved by default"],"author":{"@type":"Person","name":"Shawn C. Tovey"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="/">
+        <img class="brand-mark" src="/assets/mark.svg" width="36" height="36" alt="">
+        <span class="brand-name">Report<span class="brand-glass">Glass</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/features.html">Features</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/roadmap.html" aria-current="page">Roadmap</a></li>
+          <li><a href="/get-started.html">Get started</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="page-hero">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a> <span aria-hidden="true">/</span></li>
+            <li aria-current="page">Roadmap</li>
+          </ol>
+        </nav>
+
+        <p class="kicker">Pre-release · In development</p>
+        <h1>What is being built</h1>
+        <p class="lede">Phase 1 is MRI and CT, and it is still in development. Phase 2 is planned. It is not shipped.</p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="wrap stack">
+        <article class="glass card">
+          <div class="badge-row"><span class="badge">In development</span></div>
+          <h2>Phase 1</h2>
+          <p>MRI and CT. This is the current scope. The import, side-by-side display, Warm Sepia visual aid, measurements, and exports described on the features page belong to this phase, and they are still being built.</p>
+          <p><a href="/features.html">See the features</a></p>
+        </article>
+        <article class="glass card">
+          <div class="badge-row"><span class="badge badge-planned">Planned</span> <span class="badge badge-planned">Not shipped</span></div>
+          <h2>Phase 2</h2>
+          <p>These are planned. They are not available.</p>
+          <ul>
+            <li>X-ray</li>
+            <li>Ultrasound, including cine (short moving clips)</li>
+            <li>Mammography, including DBT (digital breast tomosynthesis)</li>
+            <li>Digital pathology</li>
+          </ul>
+        </article>
+        <article class="glass card">
+          <h2>Out of scope</h2>
+          <ul>
+            <li>Diagnosis</li>
+            <li>AI detection claims</li>
+            <li>PACS write-back (sending images to a hospital image store)</li>
+            <li>DICOM networking</li>
+          </ul>
+          <p>Visual aid and structured review tool. Not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/assets/mark.svg" width="36" height="36" alt="">
+          <span class="brand-name">Report<span class="brand-glass">Glass</span></span>
+        </a>
+        <p class="status-line">Pre-release, in development.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/features.html">Features</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/roadmap.html">Roadmap</a></li>
+          <li><a href="/get-started.html">Get started</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap disclaimer-block">
+      <h2>Disclaimer</h2>
+      <p>Visual aid and structured review tool. Not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician.</p>
+    </div>
+    <div class="wrap footer-meta">
+      <p>© 2026 The ReportGlass contributors. <a href="https://opensource.org/licenses/MIT" rel="noreferrer">MIT License</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
