@@ -38,11 +38,8 @@ The required disclaimer is in the footer of every page and in a banner near the 
 
 ## Netlify
 
-`netlify.toml` in this folder sets the publish directory to `site` and adds security headers, including a Content-Security-Policy with no third-party origins.
+`netlify.toml` at the repository root sets the publish directory to `site` and adds security headers, including a Content-Security-Policy with no third-party origins.
 
-Netlify reads `netlify.toml` from the site’s base directory, and the publish path is relative to that base.
-
-- If the base directory is the repository root, which is the usual setting, move or copy this file to the repository root before a deploy and keep `publish = "site"`.
-- If the base directory is `site`, change `publish` to `.` before a deploy. Otherwise Netlify looks for a `site/site` folder.
+Netlify reads that file from the repository root, which is the base directory. The publish path `site` is relative to that base, so a deploy publishes this folder.
 
 Do not deploy this draft. Hosting is planned for reportglass.com, and that step is separate from this pull request.

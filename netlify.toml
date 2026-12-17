@@ -1,10 +1,8 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 # Static site. No build step.
-# Netlify reads netlify.toml from the site base directory, and publish is
-# relative to that base. This file sets publish = "site", which is correct
-# when the base directory is the repository root. If the base directory is
-# set to "site", change publish to "." before deploying. This draft does not deploy.
+# This file lives at the repository root, which is Netlify's base directory.
+# publish = "site" is relative to that base. This draft does not deploy.
 
 [build]
   publish = "site"
