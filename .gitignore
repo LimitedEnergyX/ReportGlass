@@ -1,0 +1,51 @@
+# Patient imaging must never be committed.
+# Never add real patient data, DICOM files, study manifests, annotations,
+# screenshots, or anything containing PII to this repository.
+
+# DICOM and patient data
+*.dcm
+*.DCM
+*.dicom
+*.ima
+*.IMA
+DICOMDIR
+**/patient-data/
+**/patient_data/
+**/patients/
+**/data/**/manifest.json
+**/data/**/annotations.json
+**/phi/
+
+# Node / web
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json.bak
+.npm/
+.pnpm-store/
+dist/
+build/
+out/
+coverage/
+.cache/
+.parcel-cache/
+.vite/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# Python helpers
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
