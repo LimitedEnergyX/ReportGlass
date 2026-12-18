@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="reportglass-standalone" content="1">
+<meta name="referrer" content="no-referrer">
+<title>ReportGlass &middot; MRI &amp; CT Viewer</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B1521'/%3E%3Crect x='4' y='6' width='13' height='20' rx='3' fill='none' stroke='%239FB3C4' stroke-width='2'/%3E%3Crect x='14' y='4' width='14' height='22' rx='3' fill='%2305675F' fill-opacity='.55' stroke='%2351E0D2' stroke-width='2'/%3E%3Cline x1='17.5' y1='15' x2='24.5' y2='15' stroke='%23FFBB55' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./reportglass.css">
+</head>
+<body class="app-shell">
+<header class="topbar">
+  <button type="button" class="btn icon" id="seriesToggle" aria-expanded="true" aria-controls="seriesPanel" title="Show/hide sidebar (S)">&laquo;</button>
+  <h1 class="brand" aria-label="ReportGlass"><svg class="brand-mark" viewBox="0 0 28 28" width="22" height="22" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="13.5" height="18.5" rx="3" fill="rgba(245,250,252,0.08)" stroke="#9fb3c4" stroke-width="1.5"/><path d="M7.5 8.5h3.5M7 11.5h4.5M7 14.5h4.5M7.5 17.5h3.5" stroke="#b9cad8" stroke-width="1.3" stroke-linecap="round"/><rect x="12" y="2.5" width="13.5" height="19.5" rx="3" fill="rgba(5,103,95,0.5)" stroke="#51E0D2" stroke-width="1.6"/><path d="M17 7h3.5M16.5 10h4.5M16.5 16h4.5M17 19h3.5" stroke="#51E0D2" stroke-width="1.3" stroke-linecap="round"/><path d="M15.8 13h6" stroke="#FFBB55" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-word"><span class="brand-report">Report</span><span class="brand-glass">Glass</span></span></h1>
+  <span class="demo-badge" id="demoBadge" hidden>DEMO</span>
+  <nav class="studies" id="studyTabs" role="tablist" aria-label="MRI studies"></nav>
+  <span class="spacer"></span>
+  <div class="seg voice-seg" id="voiceMode" role="group" aria-label="Finding wording">
+    <button type="button" class="seg-btn" data-voice="clinical" aria-pressed="false" title="Show clinical wording only">Clinical</button>
+    <button type="button" class="seg-btn" data-voice="plain" aria-pressed="false" title="Show plain English wording only">Plain English</button>
+    <button type="button" class="seg-btn" data-voice="both" aria-pressed="true" title="Show clinical wording, then plain English">Both</button>
+  </div>
+  <button type="button" class="btn" id="findingsBtn" aria-pressed="true" title="Show/hide findings and hotspot markers (F)">Findings</button>
+  <button type="button" class="btn" id="adjustBtnTop" aria-expanded="false" aria-controls="adjustDrawer" title="Palette, color, clarity, brightness, contrast, zoom">Adjust &#9881;</button>
+  <div class="topbar-more" id="topbarMore">
+  <div class="portable-actions">
+    <button type="button" class="btn" id="openStudyBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="openMenu" title="Open a study folder, .zip, scan files, or a findings file (stays on this computer)">Open Study &#9662;</button>
+    <button type="button" class="btn" id="copyAiBtn" aria-haspopup="dialog" title="Copy the ReportGlass AI prompt with a zero-PII inventory of this study">AI Prompt</button>
+    <button type="button" class="btn" id="demoBtn" title="Run guided 75-second walkthrough with sample scan data">Demo</button>
+  </div>
+  <div class="seg" role="group" aria-label="Layout">
+    <button type="button" class="seg-btn" data-layout="side" aria-pressed="true">Side-by-Side</button>
+    <button type="button" class="seg-btn" data-layout="stack" aria-pressed="false">Top &amp; Bottom</button>
+    <button type="button" class="seg-btn" data-layout="single" aria-pressed="false">Single</button>
+  </div>
+  <div class="seg" role="group" aria-label="Single view shows" id="singleWhich">
+    <button type="button" class="seg-btn" data-single="enhanced" aria-pressed="true">Enhanced</button>
+    <button type="button" class="seg-btn" data-single="raw" aria-pressed="false">Raw</button>
+  </div>
+  <button type="button" class="btn" id="fsBtn" title="Fullscreen">Fullscreen</button>
+  </div>
+  <button type="button" class="btn more-btn" id="moreBtn" aria-expanded="false" aria-controls="topbarMore" title="Layout and fullscreen">More &#9662;</button>
+</header>
+
+<main class="layout">
+  <aside class="series-panel" id="seriesPanel" aria-label="Series and findings">
+    <div class="seg side-tabs" role="tablist" aria-label="Sidebar">
+      <button type="button" class="seg-btn" data-side="series" role="tab" aria-selected="false">Series</button>
+      <button type="button" class="seg-btn" data-side="review" role="tab" aria-selected="true">Findings to Review <span class="badge" id="reviewBadge">0</span></button>
+    </div>
+    <div id="seriesList" class="series-list" role="listbox" aria-label="Series" hidden></div>
+    <div id="reviewPanel" class="review-panel">
+      <div class="seg small" role="group" aria-label="Findings filter">
+        <button type="button" class="seg-btn" data-review-filter="study" aria-pressed="false">Current Study</button>
+        <button type="button" class="seg-btn" data-review-filter="all" aria-pressed="true">All Studies</button>
+      </div>
+      <div id="reviewList" class="review-list" aria-label="Findings to review"></div>
+      <p class="review-empty" id="reviewEmpty">No findings marked yet. Findings appear here when they are added to annotations.json.</p>
+    </div>
+    <div class="sidebar-resizer" id="sidebarResizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" aria-valuemin="220" tabindex="0" title="Drag to resize sidebar · double-click to reset"></div>
+  </aside>
+
+  <section class="stage" aria-label="Image viewer">
+    <div class="viewport layout-side" id="viewport">
+      <figure class="pane" id="paneEnh" data-kind="enhanced">
+        <figcaption class="pane-label enh" id="labelEnh">Enhanced &middot; Warm Sepia 80% (Visual Aid)</figcaption>
+        <canvas id="cvEnh" aria-label="Enhanced view"></canvas>
+      </figure>
+      <figure class="pane" id="paneRaw" data-kind="raw">
+        <figcaption class="pane-label raw">Raw Original</figcaption>
+        <canvas id="cvRaw" aria-label="Raw original view"></canvas>
+      </figure>
+      <div class="hud" id="hud" role="button" tabindex="0" aria-expanded="false" aria-live="off" title="Show full image details"></div>
+      <div class="inspector" id="inspector" aria-live="polite">
+        <span class="insp-hint" id="inspHint">Hover over either image to inspect a point &middot; synced crosshair</span>
+        <span class="insp-body" id="inspBody" hidden></span>
+      </div>
+      <div class="preload" id="preload" hidden><div class="preload-bar"><span id="preloadFill"></span></div><span id="preloadText">Loading series&hellip;</span></div>
+      <div class="empty" id="emptyMsg" hidden>Loading MRI studies&hellip;</div>
+      <div class="welcome" id="welcomeCard" hidden>
+        <div class="welcome-card">
+          <img class="welcome-hero" src="data:image/webp;base64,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" alt="ReportGlass paired silver and cyan glass panes emblem" width="136" height="136">
+          <div class="welcome-wordmark"><span class="brand-report">Report</span><span class="brand-glass">Glass</span></div>
+          <h2>Your scans. Your screen. <span class="brand-glass">No upload.</span></h2>
+          <p>Open MRI and CT scans in your browser, even offline.</p>
+          <div class="welcome-actions">
+            <button type="button" class="btn primary" id="welcomeOpenBtn">Open Study</button>
+            <button type="button" class="btn" id="welcomeFolderBtn">Open Folder</button>
+            <button type="button" class="btn" id="welcomeDemoBtn">Watch Demo</button>
+          </div>
+          <p class="welcome-hint">Or drag a study folder, a .zip bundle, or uncompressed scan files onto this window.</p>
+          <p class="welcome-disclaimer">Visual aid and structured review tool. Not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician.</p>
+        </div>
+      </div>
+      <div class="notice" id="notice" role="alert" hidden><span id="noticeText"></span><button type="button" class="notice-close" id="noticeClose" aria-label="Dismiss notice">&times;</button></div>
+
+      <div class="hotspot-popup" id="hotspotPopup" hidden role="dialog" aria-label="Finding details">
+        <div class="hotspot-popup-head">
+          <b id="hotspotPopupLabel"></b>
+          <button type="button" class="btn small" id="hotspotPopupClose" title="Close (Esc)" aria-label="Close finding details">&times;</button>
+        </div>
+        <div class="hotspot-popup-body" id="hotspotPopupBody"></div>
+      </div>
+
+      <div class="adjust" id="adjustDrawer" hidden role="dialog" aria-label="Adjust image">
+        <div class="adjust-head"><b>Adjust</b><span class="hint">Visual aids only, not a clinical diagnosis</span><span class="spacer"></span><button type="button" class="btn small" id="adjustClose" title="Close (Esc)">Close &times;</button></div>
+        <div class="vpresets" role="group" aria-label="Visual presets">
+          <span class="vpresets-lbl">Visual Presets</span>
+          <button type="button" class="chip auto-preset" id="autoPresetBtn" aria-pressed="true" title="Auto preset is on">Auto</button>
+          <button type="button" class="chip" data-vpreset="sepia" aria-pressed="false" title="Warm Sepia, 80%, Clarity Medium, Brightness 0, Contrast 0">Warm Sepia</button>
+          <button type="button" class="chip" data-vpreset="spine" aria-pressed="false" title="Soft Blue-Amber, 75%, Clarity Medium, Brightness 0, Contrast -11">Spine Detail</button>
+          <button type="button" class="chip" data-vpreset="cividis" aria-pressed="false" title="Blue-Gold (Colorblind-Safe), 75%, Clarity Medium, Brightness 0, Contrast -5">Blue-Gold (Colorblind-Safe)</button>
+          <button type="button" class="chip" data-vpreset="fluid" aria-pressed="false" title="Ember Glow, 70%, Clarity Light, Brightness 0, Contrast 0">Fluid / Cyst</button>
+          <button type="button" class="chip" data-vpreset="metalblue" aria-pressed="false" title="Cobalt Glow, 70%, Clarity Light, Brightness 0, Contrast 0">Cobalt Glow</button>
+          <button type="button" class="chip" data-vpreset="batlow" aria-pressed="false" title="Ocean-Sand (Tissue), 75%, Clarity Medium, Brightness 0, Contrast 0">Ocean-Sand (Tissue)</button>
+        </div>
+        <div class="groups">
+          <fieldset class="grp">
+            <legend>Enhanced View</legend>
+            <label class="fld"><span>Palette</span>
+              <select id="palette">
+                <option value="blueamber">Soft Blue-Amber</option>
+                <option value="slate">Cool Slate</option>
+                <option value="bone">Muted Bone</option>
+                <option value="sepia" selected>Warm Sepia</option>
+                <option value="cividis">Blue-Gold (Colorblind-Safe)</option>
+                <option value="batlow">Ocean-Sand (Tissue)</option>
+                <option value="inferno">Ember Glow</option>
+                <option value="hotiron">Thermal Red</option>
+                <option value="hotmetalblue">Cobalt Glow</option>
+              </select>
+            </label>
+            <label class="fld"><span>Color Strength</span><input type="range" id="colorStrength" min="0" max="100" step="1" value="80"><output id="colorOut">80%</output></label>
+            <div class="fld"><span>Clarity</span>
+              <div class="seg small" role="group" aria-label="Clarity">
+                <button type="button" class="seg-btn" data-clarity="off" aria-pressed="false">Off</button>
+                <button type="button" class="seg-btn" data-clarity="light" aria-pressed="false">Light</button>
+                <button type="button" class="seg-btn" data-clarity="medium" aria-pressed="true">Medium</button>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="grp">
+            <legend>Image</legend>
+            <label class="fld"><span>Brightness</span><input type="range" id="brightness" min="-100" max="100" step="1" value="0"><output id="brightOut">0</output></label>
+            <label class="fld"><span>Contrast</span><input type="range" id="contrast" min="-100" max="100" step="1" value="0"><output id="contrastOut">0</output></label>
+            <div class="fld"><span>Preset</span>
+              <div class="chips">
+                <button type="button" class="chip" data-preset="default">Default</button>
+                <button type="button" class="chip" data-preset="crisp">Crisp</button>
+                <button type="button" class="chip" data-preset="high">High Contrast</button>
+              </div>
+              <button type="button" class="btn small" id="invertBtn" aria-pressed="false">Invert</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="grp">
+            <legend>Zoom &amp; Pan</legend>
+            <div class="fld">
+              <button type="button" class="btn icon" id="zoomOut" title="Zoom out (-)">&minus;</button>
+              <input type="range" id="zoom" min="50" max="400" step="5" value="100" aria-label="Zoom">
+              <button type="button" class="btn icon" id="zoomIn" title="Zoom in (+)">+</button>
+              <output id="zoomOut2">100%</output>
+            </div>
+            <div class="fld"><button type="button" class="btn small" id="resetView" title="Reset view (R or double-click)">Reset View</button><span class="hint">Ctrl + wheel zooms &middot; drag pans &middot; wheel steps slices</span></div>
+            <label class="fld"><span>Fine Speed</span><input type="range" id="fps" min="0.25" max="20" step="0.25" value="2" aria-label="Frames per second"><output id="fpsOut">2 fps</output></label>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+
+    <div class="findings" id="findingsCard" hidden>
+      <div class="findings-line">
+        <span class="findings-kicker">Findings</span>
+        <span id="findingsTitle"></span>
+        <span class="findings-preview" id="findingsPreview"></span>
+        <span class="spacer"></span>
+        <span class="prov-legend" aria-label="Circle colors: gold means Radiology Report, cyan means AI Note"><span class="prov-key prov-va">&#9679; Radiology Report</span><span class="prov-key prov-ai">&#9679; AI Note</span></span>
+          <button type="button" class="btn small" id="findingsDetailsBtn" aria-expanded="false" aria-controls="findingsBody">Details &#9662;</button>
+      </div>
+      <div class="findings-body" id="findingsBody" hidden></div>
+    </div>
+
+    <div class="controls transport">
+      <button type="button" class="btn icon finding-skip" id="prevFindingSkip" title="Previous finding slice" aria-label="Previous finding slice"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M13.5 6.5 8 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="12" r="2.6" fill="#ffe169"/></svg></button>
+      <button type="button" class="btn icon" id="prevBtn" title="Previous slice (&larr; or &uarr;)">&#9198;</button>
+      <button type="button" class="btn primary" id="playBtn" title="Play/Pause (Space)" aria-pressed="false">&#9654; Play</button>
+      <button type="button" class="btn icon" id="nextBtn" title="Next slice (&rarr; or &darr;)">&#9197;</button>
+      <button type="button" class="btn icon finding-skip" id="nextFindingSkip" title="Next finding slice" aria-label="Next finding slice"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="6.5" cy="12" r="2.6" fill="#ffe169"/><path d="M10.5 6.5 16 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <label class="scrub"><span class="sr">Slice</span><span class="scrub-wrap"><input type="range" id="scrub" min="1" max="1" value="1" step="1"><span class="scrub-ticks" id="scrubTicks" aria-hidden="true"></span></span></label>
+      <output class="slice-readout" id="sliceReadout">Slice &ndash; / &ndash;</output>
+      <span class="vsep"></span>
+      <div class="seg small" role="group" aria-label="Playback mode">
+        <button type="button" class="seg-btn" data-mode="loop" aria-pressed="true">Loop</button>
+        <button type="button" class="seg-btn" data-mode="bounce" aria-pressed="false">Bounce</button>
+        <button type="button" class="seg-btn" data-mode="once" aria-pressed="false">Once</button>
+      </div>
+      <button type="button" class="btn small" id="loopFindingsBtn" aria-pressed="false" title="Playback skips directly between slices with findings; use Prev Finding / Next Finding for manual jumps" aria-label="Findings Only: playback skips directly between slices with findings; use Prev Finding / Next Finding for manual jumps">Findings Only</button>
+      <label class="chk" id="padWrap" title="Include 2 slices before and after each marked slice"><input type="checkbox" id="padFindings"> &plusmn;2</label>
+      <div class="seg small finding-stepper" role="group" aria-label="Step between findings">
+        <button type="button" class="seg-btn" id="prevFindingBtn" title="Previous finding ([)">&#8249; Prev Finding</button>
+        <button type="button" class="seg-btn" id="nextFindingBtn" title="Next finding (])">Next Finding &#8250;</button>
+      </div>
+      <span class="vsep"></span>
+      <div class="speed">
+        <span class="lbl">Speed</span>
+        <div class="chips" id="fpsPresets">
+          <button type="button" class="chip" data-fps="0.5">0.5</button>
+          <button type="button" class="chip" data-fps="1">1</button>
+          <button type="button" class="chip" data-fps="2" aria-pressed="true">2</button>
+          <button type="button" class="chip" data-fps="4">4</button>
+          <button type="button" class="chip" data-fps="8">8</button>
+          <button type="button" class="chip" data-fps="15">15</button>
+        </div>
+        <output id="fpsOutBar">2 fps</output>
+      </div>
+      <span class="vsep"></span>
+      <label class="color-inline" title="Enhanced color strength"><span class="lbl">Color</span><input type="range" id="colorStrengthBar" min="0" max="100" step="1" value="80"><output id="colorOutBar">80%</output></label>
+      <button type="button" class="btn small" id="adjustBtn" aria-expanded="false" aria-controls="adjustDrawer" title="Palette, clarity, brightness, contrast, zoom">Adjust &#9881;</button>
+    </div>
+  </section>
+</main>
+<div class="open-menu" id="openMenu" role="menu" aria-label="Open Study" hidden>
+  <button type="button" role="menuitem" data-open="folder">Study folder&hellip;</button>
+  <button type="button" role="menuitem" data-open="files">.zip or scan files&hellip;</button>
+  <button type="button" role="menuitem" data-open="findings">Load Findings (.json)&hellip;</button>
+  <p class="open-hint">Or drop files anywhere on the window.</p>
+</div>
+<input type="file" id="openFilesInput" multiple hidden>
+<input type="file" id="openFolderInput" webkitdirectory multiple hidden>
+<input type="file" id="findingsInput" accept=".json,application/json" hidden>
+<div class="drop-overlay" id="dropOverlay" hidden><div class="drop-box">Drop a study folder, .zip, scan files, or a findings .json</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="modal-backdrop" id="aiModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle" aria-describedby="aiModalSub">
+    <div class="modal-head"><h2 id="aiModalTitle">AI Prompt &middot; ReportGlass</h2><button type="button" class="btn icon" id="aiModalClose" aria-label="Close">&times;</button></div>
+    <p class="modal-sub" id="aiModalSub"><strong>Optional:</strong> ReportGlass works 100% offline without AI. If you choose to use an AI assistant, remove your name, date of birth, ID numbers, and clinic or doctor names from your report first. Copy this prompt, paste it with your report (and optional slice images), save the JSON as <code>annotations.json</code>, then choose <strong>Open Study &rarr; Load Findings</strong>.</p>
+    <textarea id="aiPrompt" readonly spellcheck="false" aria-label="Prompt preview"></textarea>
+    <div class="modal-foot"><span id="aiPromptStats"></span><button type="button" class="btn primary" id="aiCopyBtn">Copy Prompt</button></div>
+  </div>
+</div>
+<div class="demo-ring" id="demoRing" aria-hidden="true" hidden></div>
+<div class="demo-card" id="demoCard" role="status" aria-live="polite" hidden>
+  <div class="demo-card-head"><span class="demo-card-step" id="demoCardStep"></span><strong class="demo-card-who" id="demoCardWho"></strong></div>
+  <p class="demo-card-text" id="demoCardText"></p>
+</div>
+<div class="demo-bar" id="demoBar" role="region" aria-label="Guided demo controls" hidden>
+  <span class="demo-pill">DEMO</span>
+  <span class="demo-step" id="demoStepText">Step 1 of 8</span>
+  <span class="demo-time" id="demoTimeText">0:00 / 1:15</span>
+  <button type="button" class="btn small" id="demoPauseBtn" aria-pressed="false">Pause</button>
+  <button type="button" class="btn small" id="demoExitBtn">Exit Demo</button>
+</div>
+<div class="modal-backdrop demo-closing-backdrop" id="demoClosing" hidden>
+  <div class="modal demo-closing-card" role="dialog" aria-modal="true" aria-labelledby="demoClosingTitle">
+    <div class="demo-closing-head">
+      <div class="demo-closing-brand"><svg class="brand-mark" viewBox="0 0 28 28" width="22" height="22" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="13.5" height="18.5" rx="3" fill="rgba(245,250,252,0.08)" stroke="#9fb3c4" stroke-width="1.5"/><path d="M7.5 8.5h3.5M7 11.5h4.5M7 14.5h4.5M7.5 17.5h3.5" stroke="#b9cad8" stroke-width="1.3" stroke-linecap="round"/><rect x="12" y="2.5" width="13.5" height="19.5" rx="3" fill="rgba(5,103,95,0.5)" stroke="#51E0D2" stroke-width="1.6"/><path d="M17 7h3.5M16.5 10h4.5M16.5 16h4.5M17 19h3.5" stroke="#51E0D2" stroke-width="1.3" stroke-linecap="round"/><path d="M15.8 13h6" stroke="#FFBB55" stroke-width="2" stroke-linecap="round"/></svg><span class="brand-word"><span class="brand-report">Report</span><span class="brand-glass">Glass</span></span><span class="demo-pill">DEMO COMPLETE</span></div>
+      <h2 id="demoClosingTitle">See your own scans clearly</h2>
+    </div>
+    <div class="demo-stats" id="demoClosingStats"></div>
+    <ul class="demo-bullets" id="demoClosingBullets"></ul>
+    <p class="demo-cta" id="demoClosingCta"></p>
+    <p class="demo-disclaimer">Visual aid and structured review tool. Not a medical device and not for clinical diagnosis. Confirm all findings with a qualified clinician.</p>
+    <div class="demo-closing-foot">
+      <button type="button" class="btn" id="demoReplayBtn">Replay Demo</button>
+      <button type="button" class="btn primary" id="demoCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+<script src="./reportglass.js"></script>
+</body>
+</html>
